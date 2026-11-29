@@ -1,9 +1,10 @@
 #include "linked_list.h"
 #include <cstdlib>
+#include "ds_alloc.h"
 
 Linked_list *ll_create()
 {
-    Linked_list* list = (Linked_list*)malloc(sizeof(Linked_list));
+    Linked_list* list = (Linked_list*)ds_malloc(sizeof(Linked_list));
 
     if(list == NULL) return NULL;
 
@@ -33,7 +34,7 @@ void ll_destroy(Linked_list *list)
 bool ll_push_front(Linked_list *list, int value)
 {
     if(list == NULL) return false;
-    Node* new_head = (Node*)malloc(sizeof(Node));
+    Node* new_head = (Node*)ds_malloc(sizeof(Node));
 
     if(new_head ==  NULL) return false;
 
@@ -64,7 +65,7 @@ bool ll_push_back(Linked_list *list, int value)
 {
     if(list == NULL) return false;
 
-    Node* new_node = (Node*)malloc(sizeof(Node));
+    Node* new_node = (Node*)ds_malloc(sizeof(Node));
 
     if(new_node == NULL) return false;
 

@@ -1,6 +1,36 @@
 #include <gtest/gtest.h>
 #include "linked_list.h"
 #include <cstdlib>
+#include "ds_alloc.h"
+
+
+TEST(LinkedList, CreateMallocFails)
+{
+    ds_malloc_fail_after(0);
+    EXPECT_EQ(ll_create(), nullptr);
+    ds_malloc_reset();
+}
+
+TEST(LinkedList, PushMallocFails)
+{
+    Linked_list* list = ll_create();
+    ASSERT_NE(list, nullptr);
+    EXPECT_TRUE(ll_push_front(list, 1));
+    EXPECT_TRUE(ll_push_front(list, 2));
+    Node* old_head = list->head;
+    Node* old_tail = list->tail;
+    
+    ds_malloc_fail_after(0);
+    EXPECT_FALSE(ll_push_front(list, 3));
+    EXPECT_FALSE(ll_push_front(list, 4));
+    ds_malloc_reset();
+
+    EXPECT_EQ(list->size, 2);
+    EXPECT_EQ(list->head, old_head);
+    EXPECT_EQ(list->tail, old_tail);
+
+    ll_destroy(list);
+}
 
 TEST(LinkedList, CreateReturnEmptyList)
 {
