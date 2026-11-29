@@ -4,7 +4,7 @@
 #include "stack.h"
 #include "queue.h"
 #include "heap.h"
-
+#include "priority_queue.h"
 
 int main()
 {
@@ -103,5 +103,23 @@ int main()
     std::cout << "\n";
 
     heap_destroy(scores);
+
+    //priority queue
+    std::cout << "\n======= Priority queue: emergency room =======\n";
+
+    PriorityQueue* er = pq_create();
+    if (er == NULL) return 1;
+
+    // (numéro de patient, gravité de 1 à 5)
+    pq_push(er, 1, 2);
+    pq_push(er, 2, 5);   // urgence vitale
+    pq_push(er, 3, 2);   // même gravité que le patient 1, arrivé après lui
+    pq_push(er, 4, 4);
+
+    int patient = 0, severity = 0;
+    while (pq_pop(er, &patient, &severity))
+        std::cout << "Patient " << patient << " (severity " << severity << ")\n";   // 2, 4, 1, 3
+
+    pq_destroy(er);
     return 0;
 }
