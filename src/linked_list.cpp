@@ -29,3 +29,21 @@ void ll_destroy(Linked_list *list)
 
     free(list);
 }
+
+bool ll_push_front(Linked_list *list, int value)
+{
+    if(list == NULL) return false;
+    Node* new_head = (Node*)malloc(sizeof(Node));
+
+    if(new_head ==  NULL) return false;
+
+    new_head->next = list->head;
+
+    
+    new_head->value = value;
+    list->head = new_head;
+    if(new_head->next == NULL) list->tail = new_head; 
+    list->size++;
+    
+    return true;
+}
