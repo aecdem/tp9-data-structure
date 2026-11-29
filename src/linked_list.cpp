@@ -176,3 +176,11 @@ void ll_print(const Linked_list *list)
     }
     std::cout << "NULL\n";
 }
+
+bool ll_peek_front(const Linked_list* list, int* out)
+{
+    if (list == NULL || out == NULL) return false;
+    if (list->head == NULL) return false;
+    *out = list->head->value;
+    return true;
+}

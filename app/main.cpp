@@ -1,6 +1,7 @@
 #include <iostream>
 #include "linked_list.h"
 #include "doubly_linked_list.h"
+#include "stack.h"
 
 
 int main()
@@ -46,6 +47,23 @@ int main()
     dll_print(history);
 
     dll_destroy(history);
+
+    // stack
+    std::cout << "\n======= Stack: undo history =======\n";
+
+    Stack* undo = stack_create();
+    if (undo == NULL) return 1;
+
+    stack_push(undo, 1);   // action 1
+    stack_push(undo, 2);   // action 2
+    stack_push(undo, 3);   // action 3
+    std::cout << "Actions done: 3, stack size = " << stack_size(undo) << "\n";
+
+    int action = 0;
+    while (stack_pop(undo, &action))
+        std::cout << "Undo action " << action << "\n";   // 3, puis 2, puis 1
+
+    stack_destroy(undo);
 
     return 0;
 }

@@ -10,6 +10,7 @@ FetchContent_MakeAvailable(googletest)
 add_executable(tests_datastruct
     test_linked_list.cpp
     test_doubly_linked_list.cpp
+    test_stack.cpp
 )
 
 target_link_libraries(tests_datastruct PRIVATE datastruct GTest::gtest_main)

@@ -542,3 +542,33 @@ TEST(LinkedList, StressRandomOperations)
     ll_destroy(list);
 
 }
+
+TEST(LinkedList, PeekFront)
+{
+    Linked_list* list = ll_create();
+    ASSERT_NE(list, nullptr);
+    int value = -1;
+
+    EXPECT_FALSE(ll_peek_front(list, &value));   // liste vide
+    EXPECT_EQ(value, -1);                        // out non modifié
+
+    EXPECT_TRUE(ll_push_back(list, 1));
+    EXPECT_TRUE(ll_push_back(list, 2));
+    EXPECT_TRUE(ll_peek_front(list, &value));
+    EXPECT_EQ(value, 1);
+    EXPECT_EQ(ll_size(list), 2);                 // rien n'a été retiré
+
+    ll_destroy(list);
+}
+
+TEST(LinkedList, PeekFrontOnNull)
+{
+    int value = 0;
+    EXPECT_FALSE(ll_peek_front(NULL, &value));
+
+    Linked_list* list = ll_create();
+    ASSERT_NE(list, nullptr);
+    EXPECT_TRUE(ll_push_back(list, 1));
+    EXPECT_FALSE(ll_peek_front(list, NULL));     // out NULL
+    ll_destroy(list);
+}
