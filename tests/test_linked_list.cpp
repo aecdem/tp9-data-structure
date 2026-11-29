@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 #include "linked_list.h"
-
+#include <cstdlib>
 
 TEST(LinkedList, CreateReturnEmptyList)
 {
@@ -396,4 +396,119 @@ TEST(LinkedList, ClearThenReuse)
     EXPECT_EQ(list->head->value, 1);
 
     ll_destroy(list);
+}
+
+
+
+TEST(LinkedList, StressRandomOperations)
+
+{
+
+    Linked_list* list = ll_create();
+
+    ASSERT_NE(list, nullptr);
+
+
+    srand(42); // graine fixe : même suite d'opérations à chaque lancement
+
+    int expected = 0; // notre propre comptage, en parallèle de la liste
+
+
+    for (int i = 0; i < 10000; i++)
+
+    {
+
+        int op = rand() % 3; // 0 = push_back, 1 = pop_front, 2 = remove
+
+        int value = rand() % 10; // petites valeurs : remove trouve souvent quelque chose
+
+
+        if (op == 0)
+
+        {
+
+            ASSERT_TRUE(ll_push_back(list, value));
+            expected++;
+
+        }
+
+        else if (op == 1)
+
+        {
+
+            if (ll_pop_front(list)) expected--;
+
+        }
+
+        else
+
+        {
+
+            if (ll_remove(list, value)) expected--;
+
+        }
+
+    }
+
+
+    // 1. la taille stockée correspond à notre comptage
+
+    EXPECT_EQ(ll_size(list), expected);
+
+
+    // 2. le parcours réel compte autant de nœuds que size
+
+    int count = 0;
+
+    Node* last = nullptr;
+
+    for (Node* current = list->head; current != nullptr; current = current->next)
+
+    {
+
+        last = current;
+
+        count++;
+
+    }
+
+    EXPECT_EQ(count, ll_size(list));
+
+
+    // 3. head et tail cohérents
+
+    if (expected == 0)
+
+    {
+
+        EXPECT_EQ(list->head, nullptr);
+
+        EXPECT_EQ(list->tail, nullptr);
+
+    }
+
+    else
+
+    {
+
+        EXPECT_EQ(list->tail, last); // tail est bien le dernier nœud du parcours
+
+        EXPECT_EQ(list->tail->next, nullptr);
+
+    }
+
+
+    // 4. vidage total puis vérification
+
+    ll_clear(list);
+
+    EXPECT_TRUE(ll_is_empty(list));
+
+    EXPECT_EQ(list->head, nullptr);
+
+    EXPECT_EQ(list->tail, nullptr);
+
+
+    ll_destroy(list);
+
 }
