@@ -2,6 +2,7 @@
 #include "linked_list.h"
 #include "doubly_linked_list.h"
 #include "stack.h"
+#include "queue.h"
 
 
 int main()
@@ -65,5 +66,22 @@ int main()
 
     stack_destroy(undo);
 
+
+    // queue
+    std::cout << "\n======= Queue: print jobs =======\n";
+
+    Queue* jobs = queue_create();
+    if (jobs == NULL) return 1;
+
+    queue_enqueue(jobs, 101);   // document 101 envoyé en premier
+    queue_enqueue(jobs, 102);
+    queue_enqueue(jobs, 103);
+    std::cout << "Jobs waiting: " << queue_size(jobs) << "\n";
+
+    int job = 0;
+    while (queue_dequeue(jobs, &job))
+        std::cout << "Printing job " << job << "\n";   // 101, puis 102, puis 103
+
+    queue_destroy(jobs);
     return 0;
 }

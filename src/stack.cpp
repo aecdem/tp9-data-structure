@@ -10,7 +10,7 @@ Stack* stack_create()
     stack->list = ll_create();
     if (stack->list == NULL)
     {
-        free(stack);   // la 2e allocation a échoué : on libère la 1re, sinon fuite
+        free(stack);
         return NULL;
     }
     return stack;
