@@ -1,6 +1,7 @@
 #include "linked_list.h"
 #include <cstdlib>
 #include "ds_alloc.h"
+#include <iostream>
 
 Linked_list *ll_create()
 {
@@ -163,4 +164,15 @@ void ll_clear(Linked_list *list)
     {
         ll_pop_front(list);
     }
+}
+
+void ll_print(const Linked_list *list)
+{
+    if(list == NULL) return;
+
+    for(Node* current = list->head; current != NULL; current = current->next)
+    {
+        std::cout << current->value << " -> ";
+    }
+    std::cout << "NULL\n";
 }

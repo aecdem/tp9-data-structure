@@ -35,3 +35,4 @@ bool ll_remove(Linked_list* list, int value);
 
 void ll_clear(Linked_list* list);
 
+void ll_print(const Linked_list* list);
