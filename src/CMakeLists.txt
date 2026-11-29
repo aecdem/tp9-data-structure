@@ -4,6 +4,7 @@ add_library(datastruct STATIC
     doubly_linked_list.cpp
     stack.cpp
     queue.cpp
+    heap.cpp
 )
 
 target_include_directories(datastruct PUBLIC ${PROJECT_SOURCE_DIR}/include)

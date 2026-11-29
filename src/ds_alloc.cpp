@@ -19,3 +19,10 @@ void ds_malloc_reset()
 {
     fail_after = -1;
 }
+
+void* ds_realloc(void* ptr, size_t size)
+{
+    if (fail_after == 0) return NULL;
+    if (fail_after > 0) fail_after--;
+    return realloc(ptr, size);
+}

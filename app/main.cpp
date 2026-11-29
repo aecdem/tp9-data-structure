@@ -3,6 +3,7 @@
 #include "doubly_linked_list.h"
 #include "stack.h"
 #include "queue.h"
+#include "heap.h"
 
 
 int main()
@@ -83,5 +84,24 @@ int main()
         std::cout << "Printing job " << job << "\n";   // 101, puis 102, puis 103
 
     queue_destroy(jobs);
+
+    //heap
+    std::cout << "\n======= Heap: best scores =======\n";
+
+    Heap* scores = heap_create();
+    if (scores == NULL) return 1;
+
+    int values[] = {40, 10, 90, 25, 70};
+    for (int v : values) heap_push(scores, v);
+
+    std::cout << "Internal array: ";
+    heap_print(scores);                       // ordre du tableau, le maximum en premier
+
+    std::cout << "Scores from best to worst: ";
+    int score = 0;
+    while (heap_pop(scores, &score)) std::cout << score << " ";   // 90 70 40 25 10
+    std::cout << "\n";
+
+    heap_destroy(scores);
     return 0;
 }
