@@ -59,3 +59,28 @@ bool ll_is_empty(Linked_list *list)
     if(list == NULL) return true;
     return list->size == 0;
 }
+
+bool ll_push_back(Linked_list *list, int value)
+{
+    if(list == NULL) return false;
+
+    Node* new_node = (Node*)malloc(sizeof(Node));
+
+    if(new_node == NULL) return false;
+
+    new_node->value = value;
+    new_node->next = NULL;
+
+    if(ll_is_empty(list)) 
+    {
+        list->head = new_node;
+    }
+    else {
+        list->tail->next = new_node;
+    }
+    
+    
+    list->tail = new_node;
+    list->size++;
+    return true;
+}
