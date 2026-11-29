@@ -1,9 +1,11 @@
 #include <iostream>
 #include "linked_list.h"
+#include "doubly_linked_list.h"
 
 
 int main()
 {
+    // linked list
     std::cout << "======= Linked list: tasks =======\n";
     
     Linked_list* tasks = ll_create();
@@ -23,6 +25,27 @@ int main()
     ll_print(tasks);
 
     ll_destroy(tasks);
+
+    // doubly linked list
+    std::cout << "\n======= Doubly linked list: browser history =======\n";
+
+    DList* history = dll_create();
+    if (history == NULL) return 1;
+
+    dll_push_back(history, 1);   // page 1
+    dll_push_back(history, 2);   // page 2
+    dll_push_back(history, 3);   // page 3
+
+    std::cout << "History (oldest -> newest): ";
+    dll_print(history);
+    std::cout << "History (newest -> oldest): ";
+    dll_print_reverse(history);
+
+    dll_pop_back(history);       // bouton "retour" : on quitte la page 3
+    std::cout << "After going back: ";
+    dll_print(history);
+
+    dll_destroy(history);
 
     return 0;
 }
