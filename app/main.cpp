@@ -5,6 +5,8 @@
 #include "queue.h"
 #include "heap.h"
 #include "priority_queue.h"
+#include "binary_tree.h"
+
 
 int main()
 {
@@ -121,5 +123,26 @@ int main()
         std::cout << "Patient " << patient << " (severity " << severity << ")\n";   // 2, 4, 1, 3
 
     pq_destroy(er);
+
+    // Binrary tree
+    std::cout << "\n======= Binary search tree: student IDs =======\n";
+
+    BinaryTree* ids = bt_create();
+    if (ids == NULL) return 1;
+
+    int students[] = {50, 30, 70, 20, 40, 60, 80};
+    for (int s : students) bt_insert(ids, s);
+
+    std::cout << "Sorted IDs (inorder): ";
+    bt_print_inorder(ids);                                        // 20 30 40 50 60 70 80
+    std::cout << "Height: " << bt_height(ids) << "\n";            // 3
+    std::cout << "Is 60 registered ? " << (bt_contains(ids, 60) ? "Yes" : "No") << "\n";
+
+    bt_remove(ids, 30);                                           // nœud à deux enfants
+    std::cout << "After removing 30: ";
+    bt_print_inorder(ids);                                        // 20 40 50 60 70 80
+
+    bt_destroy(ids);
+    
     return 0;
 }

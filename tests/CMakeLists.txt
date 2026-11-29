@@ -14,6 +14,7 @@ add_executable(tests_datastruct
     test_queue.cpp
     test_heap.cpp
     test_priority_queue.cpp
+    test_binary_tree.cpp
 )
 
 target_link_libraries(tests_datastruct PRIVATE datastruct GTest::gtest_main)

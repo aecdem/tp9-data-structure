@@ -6,6 +6,7 @@ add_library(datastruct STATIC
     queue.cpp
     heap.cpp
     priority_queue.cpp
+    binary_tree.cpp
 )
 
 target_include_directories(datastruct PUBLIC ${PROJECT_SOURCE_DIR}/include)
