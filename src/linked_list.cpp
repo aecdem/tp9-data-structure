@@ -84,3 +84,26 @@ bool ll_push_back(Linked_list *list, int value)
     list->size++;
     return true;
 }
+
+bool ll_pop_front(Linked_list *list)
+{
+    if(list == NULL) return false;
+
+    if(ll_is_empty(list)) return false;
+
+    Node* old_head = list->head;
+    
+    list->head = list->head->next;
+
+    if(ll_size(list) == 1)
+    {
+        list->tail = NULL;
+    }
+
+    free(old_head);
+    old_head = NULL;
+
+    list->size--;
+
+    return true;
+}

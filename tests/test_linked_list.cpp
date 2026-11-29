@@ -183,3 +183,64 @@ TEST(LinkedList, PushBackAndFront)
 
     ll_destroy(list);
 }
+
+
+
+TEST(LinkedList, PopFrontOnEmptyList)
+{
+    Linked_list* list = ll_create();
+
+    ASSERT_NE(list, nullptr);
+
+    EXPECT_FALSE(ll_pop_front(list));
+    
+    ll_destroy(list);
+}
+
+TEST(LinkedList, PopFrontOnOneElementList)
+{
+    Linked_list* list = ll_create();
+
+    ASSERT_NE(list, nullptr);
+
+    EXPECT_TRUE(ll_push_back(list, 1));
+
+    EXPECT_TRUE(ll_pop_front(list));
+
+    EXPECT_EQ(list->head, nullptr);
+    EXPECT_EQ(list->tail, nullptr);
+    
+    EXPECT_EQ(list->size, 0);
+
+    ll_destroy(list);
+}
+
+TEST(LinkedList, PopFrontOnList)
+{
+    Linked_list* list = ll_create();
+
+    ASSERT_NE(list, nullptr);
+
+    EXPECT_TRUE(ll_push_back(list, 1));
+    EXPECT_TRUE(ll_push_front(list, 2));
+    EXPECT_TRUE(ll_push_back(list, 3));
+    
+
+    ASSERT_NE(list->head, nullptr);
+    ASSERT_NE(list->tail, nullptr);
+
+    EXPECT_TRUE(ll_pop_front(list));
+
+
+    EXPECT_EQ(list->head->value, 1);
+    EXPECT_EQ(list->tail->value, 3);
+    EXPECT_EQ(list->size, 2);
+
+    ll_destroy(list);
+}
+
+TEST(LinkedList, PopNullList)
+{
+    EXPECT_FALSE(ll_pop_front(NULL));
+
+}
