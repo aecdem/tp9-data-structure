@@ -44,6 +44,18 @@ bool ll_push_front(Linked_list *list, int value)
     list->head = new_head;
     if(new_head->next == NULL) list->tail = new_head; 
     list->size++;
-    
+
     return true;
+}
+
+int ll_size(Linked_list *list)
+{
+    if(list == NULL) return 0;
+    return list->size;
+}
+
+bool ll_is_empty(Linked_list *list)
+{
+    if(list == NULL) return true;
+    return list->size == 0;
 }

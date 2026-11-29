@@ -70,3 +70,37 @@ TEST(LinkedList, PushFrontNullList)
 
     ll_destroy(list);
 }
+
+TEST(LinkedList, SizeAndIsEmptyOnNewList)
+{
+    Linked_list* list = ll_create();
+
+    ASSERT_NE(list, nullptr);
+
+    EXPECT_EQ(ll_size(list), 0);
+    EXPECT_TRUE(ll_is_empty(list));
+    
+    ll_destroy(list);
+}
+
+TEST(LinkedList, SizeAndIsEmptyAfterPush)
+{
+    Linked_list* list = ll_create();
+
+    ASSERT_NE(list, nullptr);
+
+    EXPECT_TRUE(ll_push_front(list, 5));
+
+    EXPECT_EQ(ll_size(list), 1);
+    EXPECT_FALSE(ll_is_empty(list));
+    
+    ll_destroy(list);
+}
+
+
+TEST(LinkedList, SizeAndIsEmptyOnNull)
+{
+
+    EXPECT_EQ(ll_size(NULL), 0);
+    EXPECT_TRUE(ll_is_empty(NULL));
+}
