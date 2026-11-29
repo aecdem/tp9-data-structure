@@ -21,15 +21,15 @@ void ll_destroy(Linked_list* list);
 
 bool ll_push_front(Linked_list* list, int value);
 
-int ll_size(Linked_list* list);
+int ll_size(const Linked_list* list);
 
-bool ll_is_empty(Linked_list* list);
+bool ll_is_empty(const Linked_list* list);
 
 bool ll_push_back(Linked_list* list, int value);
 
 bool ll_pop_front(Linked_list* list);
 
-bool ll_find(Linked_list* list, int value);
+bool ll_find(const Linked_list* list, int value);
 
 bool ll_remove(Linked_list* list, int value);
 

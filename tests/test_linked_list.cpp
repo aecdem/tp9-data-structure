@@ -244,3 +244,156 @@ TEST(LinkedList, PopNullList)
     EXPECT_FALSE(ll_pop_front(NULL));
 
 }
+
+TEST(LinkedList, FindOnEmptyList)
+{
+    Linked_list* list = ll_create();
+
+    ASSERT_NE(list, nullptr);
+
+    EXPECT_FALSE(ll_find(list, 5));
+
+    ll_destroy(list);
+}
+
+TEST(LinkedList, FindOnNull)
+{
+    EXPECT_FALSE(ll_find(NULL, 5));
+
+}
+
+TEST(LinkedList, FindOnList)
+{
+    Linked_list* list = ll_create();
+
+    ASSERT_NE(list, nullptr);
+
+    EXPECT_TRUE(ll_push_back(list, 1));
+    EXPECT_TRUE(ll_push_front(list, 2));
+    EXPECT_TRUE(ll_push_back(list, 3));
+    
+
+    ASSERT_NE(list->head, nullptr);
+    ASSERT_NE(list->tail, nullptr);
+
+    EXPECT_FALSE(ll_find(list, 5));
+    EXPECT_TRUE(ll_find(list, 2));
+
+    EXPECT_TRUE(ll_pop_front(list));
+
+    EXPECT_FALSE(ll_find(list, 2));
+
+    EXPECT_EQ(ll_size(list), 2);
+
+    ll_destroy(list);
+}
+
+TEST(LinkedList, RemoveOnEmptyList)
+{
+    Linked_list* list = ll_create();
+
+    ASSERT_NE(list, nullptr);
+
+    EXPECT_FALSE(ll_remove(list, 5));
+
+    ll_destroy(list);
+}
+
+TEST(LinkedList, RemoveOnNull)
+{
+    EXPECT_FALSE(ll_remove(NULL, 5));
+}
+
+TEST(LinkedList, RemoveAbsentValue)
+{
+    Linked_list* list = ll_create();
+
+    ASSERT_NE(list, nullptr);
+
+    EXPECT_TRUE(ll_push_back(list, 1));
+    EXPECT_TRUE(ll_push_back(list, 2));
+    EXPECT_TRUE(ll_push_back(list, 3));
+
+    EXPECT_FALSE(ll_remove(list, 5));
+
+    EXPECT_TRUE(ll_remove(list, 2));
+
+    EXPECT_FALSE(ll_remove(list, 2));
+
+    EXPECT_EQ(ll_size(list), 2);
+
+    ll_destroy(list);
+}
+
+TEST(LinkedList, RemoveHeadMiddleTail)
+{
+    Linked_list* list = ll_create();
+
+    ASSERT_NE(list, nullptr);
+
+    EXPECT_TRUE(ll_push_back(list, 1));
+    EXPECT_TRUE(ll_push_back(list, 2));
+    EXPECT_TRUE(ll_push_back(list, 3));
+    EXPECT_TRUE(ll_push_back(list, 4));
+    
+    EXPECT_TRUE(ll_remove(list, 2));
+    EXPECT_FALSE(ll_find(list, 2));
+    EXPECT_EQ(ll_size(list), 3);
+
+    EXPECT_TRUE(ll_remove(list, 1));
+    EXPECT_EQ(list->head->value, 3);
+
+    EXPECT_TRUE(ll_remove(list, 4));
+    EXPECT_EQ(list->tail->value, 3);
+    EXPECT_EQ(list->tail->next, nullptr);
+
+    ll_destroy(list);
+}
+
+TEST(LinkedList, ClearOnEmptyList)
+{
+    Linked_list* list = ll_create();
+
+    ASSERT_NE(list, nullptr);
+
+    ll_clear(list);
+
+    EXPECT_EQ(ll_size(list), 0);
+    EXPECT_EQ(list->head, nullptr);
+    EXPECT_EQ(list->tail, nullptr);
+
+    ll_destroy(list);
+}
+
+TEST(LinkedList, ClearOnNull)
+{
+    ll_clear(NULL);
+
+    SUCCEED();
+}
+
+TEST(LinkedList, ClearThenReuse)
+{
+    Linked_list* list = ll_create();
+
+    ASSERT_NE(list, nullptr);
+
+    EXPECT_TRUE(ll_push_back(list, 1));
+    EXPECT_TRUE(ll_push_back(list, 2));
+
+    EXPECT_EQ(ll_size(list), 2);
+
+    ll_clear(list);
+
+    EXPECT_EQ(ll_size(list), 0);
+    EXPECT_EQ(list->head, nullptr);
+    EXPECT_EQ(list->tail, nullptr);
+
+    EXPECT_TRUE(ll_push_back(list, 1));
+
+    EXPECT_EQ(ll_size(list), 1);
+    EXPECT_EQ(list->head, list->tail);
+    EXPECT_EQ(list->head->value, 1);
+
+    ll_destroy(list);
+}

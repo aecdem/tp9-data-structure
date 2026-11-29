@@ -48,13 +48,13 @@ bool ll_push_front(Linked_list *list, int value)
     return true;
 }
 
-int ll_size(Linked_list *list)
+int ll_size(const Linked_list *list)
 {
     if(list == NULL) return 0;
     return list->size;
 }
 
-bool ll_is_empty(Linked_list *list)
+bool ll_is_empty(const Linked_list *list)
 {
     if(list == NULL) return true;
     return list->size == 0;
@@ -106,4 +106,60 @@ bool ll_pop_front(Linked_list *list)
     list->size--;
 
     return true;
+}
+
+bool ll_find(const Linked_list *list, int value)
+{
+    if(list == NULL) return false;
+
+    Node* current = list->head; 
+    while(current != NULL)
+    {
+        if(current->value == value) return true;
+        current = current->next;
+    }
+
+    return false;
+}
+
+bool ll_remove(Linked_list *list, int value)
+{
+    if(list == NULL) return false;
+
+    if(list->head == NULL) return false;
+    
+    if(list->head->value == value) 
+    {
+        ll_pop_front(list);
+        return true;
+    }
+
+    Node* prev = list->head;
+    Node* current = prev->next; 
+    
+    while(current != NULL)
+    {
+        if(current->value == value) {
+            prev->next = current->next;
+            if(current == list->tail) list->tail = prev;
+            free(current);
+            //free(prev); //bug to see valgrind working
+            list->size--;
+            return true;
+        }
+        prev = current;
+        current = current->next;
+    }
+
+    return false;
+}
+
+void ll_clear(Linked_list *list)
+{
+    if(list == NULL) return;
+
+    while(!ll_is_empty(list))
+    {
+        ll_pop_front(list);
+    }
 }
